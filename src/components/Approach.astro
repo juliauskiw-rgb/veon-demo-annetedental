@@ -1,0 +1,58 @@
+---
+import Lens from "./Lens.astro";
+import FutureLink from "./FutureLink.astro";
+import { soon } from "../data";
+// Statements only from the clinic's own texts: home page "Найкращі умови" block (audit/screens/home-desktop-s05.png),
+// C-006 (anaesthesia as a separate direction), C-009 (painless treatment, attention to detail). No names (R-105).
+const points = [
+  { title: "Під збільшенням", text: "Усі маніпуляції проводимо з мікроскопом або бінокулярами, що значно підвищує ефективність лікування." },
+  { title: "Сертифіковані матеріали", text: "Використовуємо тільки якісні сертифіковані матеріали та сучасні технології лікування." },
+  { title: "Анестезія як окремий напрям", text: "Знеболення в клініці виділене в окремий напрям: якісне й безболісне лікування для дорослих і дітей." },
+];
+---
+<section id="approach" class="approach" data-rec="R-108" aria-labelledby="approach-title">
+  <div class="approach__in container">
+    <div class="approach__side">
+      <h2 id="approach-title">Як ми лікуємо</h2>
+      <p class="lead">Увага до деталей і сучасний підхід — що це означає на прийомі.</p>
+      <Lens
+        name="doctors"
+        alt="Лікарі клініки Annete Dental біля рецепції"
+        sizes={[160, 230]}
+        display="clamp(160px, 17vw, 230px)"
+        reveal
+        class="approach__lens"
+      />
+      <FutureLink note={soon} class="approach__doctors">Лікарі клініки</FutureLink>
+    </div>
+    <ul class="points">
+      {points.map((p) => (
+        <li class="point">
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .approach { padding-block: var(--s-7); }
+  .approach__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-5); }
+  .approach__side { grid-column: 1 / span 5; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); }
+  .approach__side :global(.approach__lens) { margin-top: var(--s-4); }
+  .approach__side :global(.approach__doctors) { font-size: var(--fs-small); }
+  .points { grid-column: 7 / span 6; display: grid; }
+  .point { padding-block: var(--s-4); border-top: 1px solid var(--color-line); display: grid; gap: var(--s-2); }
+  .point:first-child { border-top: 0; padding-top: 0; }
+  .point p { color: var(--color-text-muted); max-width: 34em; }
+  @media (max-width: 1023px) {
+    .approach__side { grid-column: 1 / span 5; }
+    .points { grid-column: 6 / span 7; }
+  }
+  @media (max-width: 767px) {
+    .approach { padding-block: var(--s-6); }
+    .approach__side, .points { grid-column: 1 / -1; }
+    .approach__side :global(.approach__lens) { align-self: flex-end; margin-top: 0; margin-right: var(--s-2); }
+  }
+</style>

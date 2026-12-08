@@ -1,0 +1,57 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { phones, messengers, soon } from "../data";
+// C-007: systems and components. "Straumann" in the correct spelling (the current site says "Strauman").
+const systems = ["Megagen / Osstem", "Global D", "Straumann"];
+---
+<section id="implant" class="implant on-field" data-rec="R-108" aria-labelledby="implant-title">
+  <div class="implant__in container">
+    <div class="implant__intro">
+      <h2 id="implant-title">Імпланти, з якими ми працюємо</h2>
+      <p class="implant__text">Проводимо імплантацію зубів будь-якого виду в максимально стерильних і комфортних для пацієнта умовах.</p>
+      <p class="implant__text implant__price">Вартість уточнюйте в Telegram або телефоном.</p>
+      <div class="implant__cta">
+        <a class="btn btn--light" href={messengers.telegram}><Icon name="telegram" />Запитати ціну в Telegram</a>
+        <a class="btn btn--ghost-light" href={phones[0].href}><Icon name="phone" />{phones[0].short}</a>
+      </div>
+      <FutureLink note={soon} class="implant__prices">Ціни</FutureLink>
+    </div>
+    <div class="implant__list">
+      <ul class="systems" aria-label="Системи імплантів">
+        {systems.map((s) => <li><h3 class="system">{s}</h3></li>)}
+      </ul>
+      <ul class="extras" aria-label="Також використовуємо">
+        <li>Формувач ясен</li>
+        <li>Хірургічний шаблон</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .implant { background: var(--color-field); color: var(--color-on-field); padding-block: var(--s-7); }
+  .implant h2, .implant h3 { color: var(--color-on-field); text-wrap: balance; }
+  .implant__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-5); align-items: start; }
+  .implant__intro { grid-column: 1 / span 5; display: flex; flex-direction: column; align-items: flex-start; }
+  .implant__text { margin-top: var(--s-3); font-size: var(--fs-lead); line-height: 1.5; opacity: 0.92; max-width: 30em; }
+  .implant__price { font-size: var(--fs-body); }
+  .implant__cta { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-5); }
+  .implant :global(.implant__prices) { margin-top: var(--s-3); font-size: var(--fs-small); }
+  .implant__list { grid-column: 7 / span 6; }
+  .systems li { border-top: 1px solid var(--color-line-on-field); }
+  .systems li:last-child { border-bottom: 1px solid var(--color-line-on-field); }
+  .system { font-size: var(--fs-display-list); line-height: 1.1; letter-spacing: -0.02em; padding-block: var(--s-3); }
+  .extras { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); margin-top: var(--s-4); font-weight: 600; }
+  .extras li { display: inline-flex; align-items: center; gap: var(--s-1); }
+  .extras li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: var(--ring-w) solid var(--color-signal-on-field); }
+
+  @media (max-width: 1023px) {
+    .implant__intro, .implant__list { grid-column: 1 / -1; }
+  }
+  @media (max-width: 767px) {
+    .implant { padding-block: var(--s-6); }
+    .implant__cta { flex-direction: column; align-self: stretch; }
+    .implant__cta .btn { width: 100%; padding-inline: var(--s-2); }
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+// Signature component: a real client photo in a circle with an offset moss ring.
+// Image files are cut from the client's own pages (audit/screens) and never shown larger than their native size.
+interface Props {
+  name: "cabinet" | "moss" | "doctors";
+  alt: string;
+  sizes: [number, number]; // [small, native] widths of the WebP files in /img
+  display: string; // CSS size, e.g. "clamp(200px, 25vw, 348px)"
+  priority?: boolean;
+  reveal?: boolean;
+  class?: string;
+  rec?: string;
+}
+const { name, alt, sizes, display, priority = false, reveal = false, class: cls, rec } = Astro.props;
+const [small, native] = sizes;
+---
+<div
+  class:list={["lens", priority && "lens--load", cls]}
+  style={`--lens-size: ${display}`}
+  data-reveal={reveal ? "" : undefined}
+  data-rec={rec}
+>
+  <img
+    class="lens__img"
+    src={`/img/${name}-${native}.webp`}
+    srcset={`/img/${name}-${small}.webp ${small}w, /img/${name}-${native}.webp ${native}w`}
+    sizes={`(max-width: 767px) ${small}px, ${native}px`}
+    width={native}
+    height={native}
+    alt={alt}
+    loading={priority ? "eager" : "lazy"}
+    decoding={priority ? "sync" : "async"}
+    fetchpriority={priority ? "high" : undefined}
+  />
+  <span class="lens__ring" aria-hidden="true"></span>
+</div>

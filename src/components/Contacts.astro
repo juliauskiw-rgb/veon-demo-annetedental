@@ -1,0 +1,100 @@
+---
+import Lens from "./Lens.astro";
+import Icon from "./Icon.astro";
+import { phones, messengers, address, mapUrl, week } from "../data";
+---
+<section id="contacts" class="contacts" data-rec="R-109,R-102" aria-labelledby="contacts-title">
+  <div class="contacts__in container">
+    <div class="contacts__main">
+      <h2 id="contacts-title">Запис і контакти</h2>
+      <p class="lead">Записатися можна телефоном або в месенджері.</p>
+      <ul class="phones">
+        {phones.map((p) => <li><a class="phone" href={p.href}>{p.label}</a></li>)}
+      </ul>
+      <ul class="channels" aria-label="Месенджери">
+        <li><a class="btn btn--primary" href={messengers.telegram}><Icon name="telegram" />Telegram</a></li>
+        <li><a class="btn btn--secondary" href={messengers.viber}><Icon name="viber" />Viber</a></li>
+        <li><a class="btn btn--secondary" href={messengers.whatsapp}><Icon name="whatsapp" />WhatsApp</a></li>
+      </ul>
+    </div>
+
+    <div class="contacts__side">
+      <Lens
+        name="moss"
+        alt="Панно з живого моху на стіні кабінету"
+        sizes={[104, 144]}
+        display="clamp(96px, 10vw, 140px)"
+        reveal
+        class="contacts__lens"
+      />
+      <h3 class="addr">{address.street},<br />{address.city}</h3>
+      <a class="btn btn--secondary addr__btn" href={mapUrl}><Icon name="route" />Відкрити маршрут</a>
+
+      <div class="hours">
+        <h3 class="hours__title">Графік роботи</h3>
+        <ol class="week">
+          {week.map((w, i) => (
+            <li class:list={["day", !w.open && "day--off"]} data-day={i}>
+              <span class="day__name">{w.d}</span>
+              <span class="day__time">{w.open ? <>{w.open}<br />{w.close}</> : <><span class="t-long">вихідний</span><span class="t-short" aria-hidden="true">вих.</span><span class="t-short visually-hidden">вихідний</span></>}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="today" aria-live="polite" hidden></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { week } from "../data";
+  // Mark today in the schedule (C-004). No "open now" promise: holidays are unknown.
+  const jsDay = new Date().getDay(); // 0 = Sunday
+  const idx = (jsDay + 6) % 7;
+  document.querySelector(`.day[data-day="${idx}"]`)?.classList.add("day--today");
+  const today = document.querySelector<HTMLElement>(".today");
+  const w = week[idx];
+  if (today) {
+    today.textContent = w.close ? `За графіком сьогодні до ${w.close}` : "Сьогодні за графіком вихідний";
+    today.hidden = false;
+  }
+</script>
+
+<style>
+  .contacts { padding-block: var(--s-7) var(--s-8); }
+  .contacts__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); }
+  .contacts__main { grid-column: 1 / span 6; }
+  .contacts__main .lead { margin-top: var(--s-2); }
+  .phones { margin-top: var(--s-5); display: grid; gap: var(--s-1); }
+  .phone { font-family: var(--font-display); font-weight: 500; font-size: clamp(2rem, 1.3rem + 2.6vw, 3.5rem); line-height: 1.15; letter-spacing: -0.01em; color: var(--color-text); text-decoration: none; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; background-image: linear-gradient(var(--color-signal), var(--color-signal)); background-size: 0 2px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); border-radius: var(--radius); }
+  .phone:hover { color: var(--color-accent); background-size: 100% 2px; }
+  .channels { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-5); }
+
+  .contacts__side { grid-column: 8 / span 5; position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); padding-top: var(--s-2); }
+  .contacts__side :global(.contacts__lens) { position: absolute; right: 0; top: calc(var(--s-6) * -1); }
+  .addr { font-size: var(--fs-h3); padding-right: 168px; }
+  .hours { margin-top: var(--s-4); width: 100%; }
+  .hours__title { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600; letter-spacing: 0; color: var(--color-text-muted); margin-bottom: var(--s-2); }
+  .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--color-line); }
+  .day { display: grid; gap: 4px; padding-top: var(--s-2); position: relative; font-variant-numeric: tabular-nums; }
+  .day__name { font-weight: 600; }
+  .day__time { font-size: 0.8125rem; color: var(--color-text-muted); line-height: 1.35; }
+  .day--off .day__time { font-style: normal; }
+  .day--today::before { content: ""; position: absolute; top: -2px; left: 0; right: 6px; height: 3px; background: var(--color-signal); border-radius: 2px; }
+  .today { margin-top: var(--s-3); font-weight: 600; color: var(--color-text); }
+  .today::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--color-signal); margin-right: var(--s-1); vertical-align: middle; }
+
+  .t-short { display: none; }
+  @media (max-width: 479px) { .t-long { display: none; } .t-short { display: inline; } }
+  @media (max-width: 1023px) {
+    .contacts__main, .contacts__side { grid-column: 1 / -1; }
+  }
+  @media (max-width: 767px) {
+    .contacts { padding-block: var(--s-6); }
+    .channels { display: grid; grid-template-columns: 1fr; }
+    .channels .btn { width: 100%; }
+    .addr { padding-right: 112px; }
+    .contacts__side :global(.contacts__lens) { top: calc(var(--s-3) * -1); right: var(--s-1); }
+    .addr__btn { width: 100%; }
+  }
+</style>

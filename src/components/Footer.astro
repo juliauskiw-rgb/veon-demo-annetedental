@@ -1,0 +1,80 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { phones, address, mapUrl, socials, messengers, soon } from "../data";
+---
+<footer id="footer" class="footer on-field" data-rec="R-409">
+  <div class="footer__in container">
+    <div class="footer__brand">
+      <a class="wordmark" href="#top" aria-label="Annete Dental — на початок сторінки">
+        <span class="wordmark__name">ANNETE</span>
+        <span class="wordmark__sub">DENTAL CLINIC</span>
+      </a>
+      <p class="footer__note">Стоматологія для дорослих і дітей в Івано-Франківську.</p>
+    </div>
+
+    <div class="footer__col">
+      <h2 class="footer__h">Контакти</h2>
+      <ul class="footer__list">
+        {phones.map((p) => <li><a class="text-link" href={p.href}>{p.label}</a></li>)}
+        <li><a class="text-link" href={mapUrl}>{address.street}</a></li>
+        <li class="footer__muted">Пн–Пт 9:00–18:00, Сб 9:00–14:00, Нд вихідний</li>
+      </ul>
+    </div>
+
+    <nav class="footer__col" id="footer-nav" aria-label="Розділи сторінки">
+      <h2 class="footer__h">Розділи</h2>
+      <ul class="footer__list">
+        <li><a class="text-link" href="#services">Послуги</a></li>
+        <li><a class="text-link" href="#implant">Імплантація</a></li>
+        <li><a class="text-link" href="#approach">Як ми лікуємо</a></li>
+        <li><a class="text-link" href="#contacts">Контакти</a></li>
+        <li><FutureLink note={soon}>Про клініку</FutureLink></li>
+      </ul>
+    </nav>
+
+    <div class="footer__col">
+      <h2 class="footer__h">Ми в мережі</h2>
+      <ul class="footer__list">
+        <li><a class="text-link footer__social" href={socials.instagram}><Icon name="instagram" />Instagram</a></li>
+        <li><a class="text-link footer__social" href={socials.facebook}><Icon name="facebook" />Facebook</a></li>
+        <li><a class="text-link footer__social" href={messengers.telegram}><Icon name="telegram" />Telegram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom container">
+    <p>© 2026 Annete Dental</p>
+    <ul class="footer__legal">
+      <li><FutureLink note={soon}>Політика конфіденційності</FutureLink></li>
+      <li><FutureLink note={soon}>Умови та договори</FutureLink></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--color-field); color: var(--color-on-field); padding-top: var(--s-7); padding-bottom: var(--s-4); }
+  .footer__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-5); }
+  .footer__brand { grid-column: 1 / span 3; }
+  .footer__col { grid-column: span 3; }
+  .wordmark { display: inline-flex; flex-direction: column; text-decoration: none; color: var(--color-on-field); line-height: 1; padding: var(--s-1) 0; border-radius: var(--radius); }
+  .wordmark__name { font-family: var(--font-display); font-weight: 500; font-size: 1.5rem; letter-spacing: 0.08em; }
+  .wordmark__sub { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.32em; margin-top: 4px; color: var(--color-signal-on-field); }
+  .footer__note { margin-top: var(--s-2); font-size: var(--fs-small); opacity: 0.85; max-width: 18em; }
+  .footer__h { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 600; letter-spacing: 0; color: var(--color-signal-on-field); margin-bottom: var(--s-2); }
+  .footer__list { display: grid; gap: 4px; }
+  .footer__list :global(a), .footer__list :global(.future-link) { min-height: var(--tap); display: inline-flex; align-items: center; font-weight: 400; }
+  .footer__muted { font-size: var(--fs-small); opacity: 0.85; padding-top: var(--s-1); }
+  .footer__social { gap: var(--s-1); }
+  .footer__social :global(svg) { width: 18px; height: 18px; }
+  .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-2); margin-top: var(--s-6); padding-top: var(--s-3); border-top: 1px solid var(--color-line-on-field); font-size: var(--fs-small); }
+  .footer__legal { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); }
+  .footer__legal :global(.future-link) { min-height: var(--tap); }
+  @media (max-width: 1023px) {
+    .footer__brand { grid-column: 1 / -1; }
+    .footer__col { grid-column: span 4; }
+  }
+  @media (max-width: 767px) {
+    .footer { padding-top: var(--s-6); padding-bottom: calc(var(--s-4) + 76px); }
+    .footer__col { grid-column: 1 / -1; }
+  }
+</style>

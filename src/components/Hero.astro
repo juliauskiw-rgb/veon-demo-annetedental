@@ -1,0 +1,86 @@
+---
+import Lens from "./Lens.astro";
+import Icon from "./Icon.astro";
+import { phones, messengers, address, mapUrl } from "../data";
+---
+<section id="hero" class="hero" data-rec="R-101,R-102" aria-labelledby="hero-title">
+  <div class="hero__in container">
+    <div class="hero__text">
+      <h1 id="hero-title">Стоматологія в Івано-Франківську <span class="hero__line">для дорослих і дітей</span></h1>
+      <p class="hero__lead lead">Безболісне лікування з увагою до деталей. Працюємо під збільшенням: мікроскоп і бінокуляри.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href={phones[0].href}><Icon name="phone" />Зателефонувати</a>
+        <a class="btn btn--secondary" href={messengers.telegram}><Icon name="telegram" />Написати в Telegram</a>
+      </div>
+      <dl class="hero__facts">
+        <div>
+          <dt class="visually-hidden">Адреса</dt>
+          <dd>{address.street}<br /><a class="text-link" href={mapUrl}>Маршрут на карті</a></dd>
+        </div>
+        <div>
+          <dt class="visually-hidden">Графік</dt>
+          <dd>Пн–Пт 9:00–18:00<br />Сб 9:00–14:00, Нд вихідний</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="hero__wall">
+      <Lens
+        name="cabinet"
+        alt="Кабінет клініки Annete Dental з мікроскопом"
+        sizes={[240, 348]}
+        display="clamp(200px, 25vw, 348px)"
+        priority
+        class="hero__big"
+        rec="R-201,R-204,R-206"
+      />
+      <Lens
+        name="moss"
+        alt="Кругле панно з живого моху на стіні кабінету"
+        sizes={[104, 144]}
+        display="clamp(96px, 9.5vw, 136px)"
+        priority
+        class="hero__small"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-top: calc(var(--header-h) + var(--s-6)); position: relative; z-index: 1; }
+  .hero__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  .hero__text { grid-column: 1 / span 7; padding-top: var(--s-4); }
+  .hero__line { display: block; }
+  .hero__lead { margin-top: var(--s-4); max-width: 30em; }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-5); }
+  .hero__facts { display: grid; grid-template-columns: repeat(2, max-content); gap: var(--s-5); margin: var(--s-5) 0 0; font-size: var(--fs-small); color: var(--color-text-muted); line-height: 1.7; }
+  .hero__facts dd { margin: 0; }
+  .hero__facts dd:first-line { color: var(--color-text); font-weight: 600; }
+
+  /* the wall of the cabinet: big lens + small moss circle, the big one breaks into the next section */
+  .hero__wall { grid-column: 8 / span 5; position: relative; display: grid; justify-items: end; padding-top: var(--s-6); margin-bottom: calc(clamp(200px, 25vw, 348px) * -0.42); }
+  .hero__wall :global(.hero__small) { position: absolute; left: 6%; top: var(--s-5); }
+
+  @media (min-width: 1024px) {
+    .hero__in { min-height: calc(100svh - var(--header-h) - var(--s-6)); align-items: center; }
+    .hero__wall { justify-items: start; padding-top: 0; }
+    .hero__wall :global(.hero__small) { left: auto; right: 0; }
+  }
+  @media (max-width: 1023px) {
+    .hero__text { grid-column: 1 / span 8; }
+    .hero__wall { grid-column: 9 / span 4; }
+    .hero__wall :global(.hero__small) { left: -12%; }
+  }
+  @media (max-width: 767px) {
+    .hero { padding-top: calc(var(--header-h) + var(--s-4)); }
+    .hero__in { display: block; }
+    .hero__text { padding-top: 0; }
+    .hero__line { display: inline; }
+    .hero__lead { margin-top: var(--s-3); }
+    .hero__cta { flex-direction: column; margin-top: var(--s-4); }
+    .hero__cta .btn { width: 100%; }
+    .hero__facts { grid-template-columns: 1fr; gap: var(--s-2); margin-top: var(--s-3); }
+    .hero__wall { margin-top: var(--s-4); padding-top: 0; justify-items: end; margin-bottom: 0; margin-right: var(--s-1); }
+    .hero__wall :global(.hero__small) { left: 0; right: auto; top: -16px; }
+  }
+</style>

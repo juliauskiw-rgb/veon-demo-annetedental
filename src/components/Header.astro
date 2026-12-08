@@ -1,0 +1,138 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { phones, messengers, soon } from "../data";
+const anchors = [
+  { href: "#services", label: "Послуги" },
+  { href: "#implant", label: "Імплантація" },
+  { href: "#approach", label: "Як ми лікуємо" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header id="header" class="header" data-rec="R-102">
+  <div class="header__in container">
+    <a class="wordmark" href="#top" aria-label="Annete Dental — на початок сторінки">
+      <span class="wordmark__name">ANNETE</span>
+      <span class="wordmark__sub">DENTAL CLINIC</span>
+    </a>
+
+    <nav class="nav" id="site-menu" aria-label="Головне меню">
+      <ul class="nav__list">
+        {anchors.map((a) => <li><a class="nav__link" href={a.href}>{a.label}</a></li>)}
+        <li><FutureLink note={soon} class="nav__link nav__future">Ціни</FutureLink></li>
+        <li><FutureLink note={soon} class="nav__link nav__future">Лікарі</FutureLink></li>
+      </ul>
+      <div class="nav__contact">
+        <a class="btn btn--primary" href={phones[0].href}><Icon name="phone" />Зателефонувати</a>
+        <a class="btn btn--secondary" href={messengers.telegram}><Icon name="telegram" />Написати в Telegram</a>
+      </div>
+    </nav>
+
+    <div class="header__actions">
+      <a class="header__phone" href={phones[0].href}>{phones[0].short}</a>
+      <a class="btn btn--primary header__call" href={phones[0].href}>Зателефонувати</a>
+      <a class="header__round" href={phones[0].href} aria-label={`Зателефонувати ${phones[0].label}`}><Icon name="phone" /></a>
+      <a class="burger" href="#footer-nav" aria-controls="site-menu" aria-expanded="false" role="button">
+        <span class="burger__lines" aria-hidden="true"></span>
+        <span class="visually-hidden">Меню</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>(".header");
+  const burger = document.querySelector<HTMLAnchorElement>(".burger");
+  const menu = document.getElementById("site-menu");
+  const onScroll = () => header?.classList.toggle("is-scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  const setOpen = (open: boolean) => {
+    burger?.setAttribute("aria-expanded", String(open));
+    header?.classList.toggle("is-open", open);
+    document.body.classList.toggle("menu-open", open);
+  };
+  burger?.addEventListener("click", (e) => {
+    e.preventDefault();
+    setOpen(burger.getAttribute("aria-expanded") !== "true");
+  });
+  menu?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && header?.classList.contains("is-open")) { setOpen(false); burger?.focus(); }
+  });
+  window.matchMedia("(min-width: 1120px)").addEventListener("change", (m) => { if (m.matches) setOpen(false); });
+</script>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: var(--header-h);
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  }
+  .header.is-scrolled, .header.is-open { background: var(--color-bg); border-bottom-color: var(--color-line); }
+  .header__in { height: 100%; display: flex; align-items: center; gap: var(--s-3); }
+
+  .wordmark { display: inline-flex; flex-direction: column; text-decoration: none; color: var(--color-text); line-height: 1; padding: var(--s-1) 0; border-radius: var(--radius); }
+  .wordmark__name { font-family: var(--font-display); font-weight: 500; font-size: 1.5rem; letter-spacing: 0.08em; }
+  .wordmark__sub { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.32em; margin-top: 4px; color: var(--color-accent); }
+
+  .nav { margin-inline: auto; }
+  .nav__list { display: flex; align-items: center; gap: var(--s-3); }
+  .nav__link { display: inline-flex; align-items: center; min-height: var(--tap); font-size: var(--fs-small); font-weight: 600; text-decoration: none; color: var(--color-text); border-radius: var(--radius); background-image: linear-gradient(var(--color-signal), var(--color-signal)); background-size: 0 2px; background-position: 0 calc(100% - 8px); background-repeat: no-repeat; transition: background-size var(--dur-fast) var(--ease-out); }
+  a.nav__link:hover { background-size: 100% 2px; }
+  .nav :global(.nav__future) { min-height: var(--tap); font-size: var(--fs-small); color: var(--color-text-muted); }
+  .nav__contact { display: none; }
+
+  .header__actions { display: flex; align-items: center; gap: var(--s-2); }
+  .header__phone { font-weight: 600; font-size: 1rem; color: var(--color-text); text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap; min-height: var(--tap); display: inline-flex; align-items: center; border-radius: var(--radius); }
+  .header__phone:hover { color: var(--color-accent); }
+  .header__call { min-height: 44px; padding-inline: var(--s-3); }
+  .header__round { display: none; }
+  .burger { display: none; }
+
+  /* Below desktop: burger opens the menu panel */
+  @media (max-width: 1119px) {
+    .nav {
+      position: fixed;
+      inset: var(--header-h) 0 auto;
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-line);
+      padding: var(--s-3) var(--space) var(--s-4);
+      display: none;
+      max-height: calc(100dvh - var(--header-h));
+      overflow-y: auto;
+    }
+    .header.is-open .nav { display: block; }
+    .nav__list { flex-direction: column; align-items: stretch; gap: 0; }
+    .nav__list li { border-bottom: 1px solid var(--color-line); }
+    .nav__link { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; min-height: 56px; width: 100%; background: none; }
+    .nav :global(.nav__future) { font-family: var(--font-display); font-size: 1.5rem; min-height: 56px; }
+    .nav__contact { display: grid; gap: var(--s-2); margin-top: var(--s-4); }
+    .nav__contact .btn { width: 100%; }
+    .burger { display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: 50%; color: var(--color-text); }
+    .burger__lines, .burger__lines::before, .burger__lines::after { display: block; width: 20px; height: 1.5px; background: currentColor; transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out); }
+    .burger__lines { position: relative; }
+    .burger__lines::before, .burger__lines::after { content: ""; position: absolute; left: 0; }
+    .burger__lines::before { top: -6px; }
+    .burger__lines::after { top: 6px; }
+    .header.is-open .burger__lines { background: transparent; }
+    .header.is-open .burger__lines::before { transform: translateY(6px) rotate(45deg); }
+    .header.is-open .burger__lines::after { transform: translateY(-6px) rotate(-45deg); }
+    .header__actions { margin-left: auto; }
+  }
+  @media (max-width: 767px) {
+    .header__phone, .header__call { display: none; }
+    .header__round { display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: 50%; background: var(--color-accent); color: var(--color-accent-ink); transition: background-color var(--dur-fast) var(--ease-out); }
+    .header__round:hover { background: var(--color-accent-hover); }
+    .header__round :global(svg) { width: 20px; height: 20px; }
+    .header__actions { gap: var(--s-1); }
+    .wordmark__name { font-size: 1.3rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .burger__lines, .burger__lines::before, .burger__lines::after { transition: none; }
+  }
+</style>

@@ -1,0 +1,84 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { soon } from "../data";
+// C-006: nine directions. Grouped by the patient's situation (R-103); periodontology is not shown (R-104, client decision).
+const groups = [
+  { id: "pain", title: "Болить зуб", span: "g7", items: [
+    { name: "Терапевтична стоматологія", what: "Лікування карієсу і відновлення зуба пломбою." },
+    { name: "Ендодонтія", what: "Лікування каналів зуба, коли запалений або уражений нерв." },
+    { name: "Анестезія", what: "Знеболення перед процедурою, щоб лікування минуло без болю." },
+  ] },
+  { id: "check", title: "Перевіритися", span: "g5", items: [
+    { name: "Обстеження та профілактика", what: "Огляд зубів і ясен, щоб помітити проблему, поки вона мала." },
+  ] },
+  { id: "lost", title: "Втратили зуб", span: "g5", implant: true, items: [
+    { name: "Імплантологія", what: "Штучний корінь на місці втраченого зуба під коронку або міст." },
+    { name: "Ортопедія", what: "Відновлення зубів коронками й мостами." },
+    { name: "Хірургія", what: "Хірургічні втручання в порожнині рота, зокрема видалення зубів." },
+  ] },
+  { id: "bite", title: "Рівні зуби", span: "g3", items: [
+    { name: "Ортодонтія", what: "Виправлення прикусу та положення зубів." },
+  ] },
+  { id: "kids", title: "Для дитини", span: "g4", items: [
+    { name: "Дитяча стоматологія", what: "Огляд і лікування зубів у дітей." },
+  ] },
+];
+---
+<section id="services" class="services" data-rec="R-103" aria-labelledby="services-title">
+  <div class="container">
+    <div class="services__head">
+      <h2 id="services-title">З чим до нас приходять</h2>
+      <p class="lead">Дев'ять напрямів для дорослих і дітей, зібрані за тим, що турбує.</p>
+    </div>
+    <div class="services__grid">
+      {groups.map((g, i) => (
+        <article class:list={["group", g.span]} data-reveal style={`--reveal-delay: ${i * 60}ms`} aria-labelledby={`g-${g.id}`}>
+          <h3 id={`g-${g.id}`}>{g.title}</h3>
+          <ul class="group__list">
+            {g.items.map((it) => (
+              <li class="item">
+                <p class="item__name">{it.name}</p>
+                <p class="item__what">{it.what}</p>
+                <FutureLink note={soon} class="item__more">Детальніше</FutureLink>
+              </li>
+            ))}
+          </ul>
+          {g.implant && <a class="text-link group__jump" href="#implant">Які імпланти ставимо</a>}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services { padding-top: var(--s-7); padding-bottom: var(--s-7); }
+  .services__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; margin-bottom: var(--s-5); }
+  .services__head h2 { grid-column: 1 / span 6; }
+  .services__head .lead { grid-column: 1 / span 6; margin-top: var(--s-2); }
+  .services__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gutter); align-items: start; }
+  .group { background: var(--color-surface); border-radius: var(--radius-group); padding: var(--s-4); display: flex; flex-direction: column; gap: var(--s-3); }
+  .g7 { grid-column: span 7; } .g5 { grid-column: span 5; } .g4 { grid-column: span 4; } .g3 { grid-column: span 3; }
+  .group__list { display: grid; gap: var(--s-3); }
+  .g7 .group__list { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s-3); }
+  .item { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding-top: var(--s-2); border-top: 1px solid var(--color-line); }
+  .item__name { font-weight: 600; color: var(--color-text); }
+  .item__what { color: var(--color-text-muted); font-size: var(--fs-small); line-height: 1.55; }
+  .group :global(.item__more) { font-size: var(--fs-small); margin-top: 4px; }
+  .group__jump { margin-top: auto; align-self: flex-start; min-height: var(--tap); display: inline-flex; align-items: center; }
+
+  @media (max-width: 1023px) {
+    .services__head h2, .services__head .lead { grid-column: 1 / -1; }
+    .services__head .lead { margin-top: var(--s-2); }
+    .g7, .g5 { grid-column: span 12; }
+    .g3, .g4 { grid-column: span 6; }
+    .g7 .group__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    .services { padding-top: var(--s-5); padding-bottom: var(--s-6); position: relative; z-index: 2; }
+    .services__grid { gap: var(--s-2); }
+    .g7, .g5, .g3, .g4 { grid-column: 1 / -1; }
+    .g7 .group__list { grid-template-columns: 1fr; }
+    .group { padding: var(--s-3); }
+    .js .group[data-reveal] { transition-delay: 0ms; }
+  }
+</style>

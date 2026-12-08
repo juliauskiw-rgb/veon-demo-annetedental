@@ -1,0 +1,103 @@
+/* Hallmark · shape: lens-and-wall · genre: modern-minimal · theme: custom · job: book · idea: "Клініка, що лікує під збільшенням, показує себе так само: ціле, потім лінза на деталь" · vibe: "спокійна точність, живий мох, морська хвиля"
+ * paper: #F4F6F2 · accent: #1F6B6F · display: Piazzolla · body: Onest · hero: H1 у три рядки ліворуч, справа велике й мале коло з фото кабінету і моху, як на стіні клініки · nav: вордмарк, якорі, номер і кнопка дзвінка · footer: глибоке поле, вордмарк і три колонки (контакти, розділи, мережі) · imagery: client photos · signature: коло-лінза зі зміщеним кільцем
+ * axes: light/roman-serif/chromatic-teal · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · waive 44c · велике коло зміщене вниз на 113 px відносно центру тексту (1440px) · підпис концепції: лінза навмисно заходить у блок послуг (design/concept.md §5 «Перший екран»), як коло на стіні кабінету */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery (client photos exist only as low-res screenshots), kept every photo in a lens at native size, no upscaling */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). One token system for the whole site. */
+
+@font-face {
+  font-family: "Piazzolla";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/piazzolla-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Piazzolla";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/piazzolla-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/onest-cyrillic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Onest";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/onest-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Metric fallbacks keep line boxes close while web fonts load (CLS 0). */
+@font-face { font-family: "Piazzolla Fallback"; src: local("Georgia"), local("Times New Roman"); size-adjust: 98%; ascent-override: 96%; descent-override: 26%; }
+@font-face { font-family: "Onest Fallback"; src: local("Arial"), local("Helvetica"); size-adjust: 105%; ascent-override: 96%; descent-override: 25%; }
+
+:root {
+  /* colour roles */
+  --color-bg: #F4F6F2;
+  --color-surface: #E2EAE4;
+  --color-text: #14272A;
+  --color-text-muted: #4A5D5E;
+  --color-accent: #1F6B6F;
+  --color-accent-ink: #EEF4F0;
+  --color-accent-hover: #185A5D;
+  --color-field: #0F3B3E;
+  --color-on-field: #EEF4F0;
+  --color-signal: #617E2E;
+  --color-signal-on-field: #B3CC74;
+  --color-line: rgb(20 39 42 / 0.14);
+  --color-line-on-field: rgb(238 244 240 / 0.2);
+
+  /* type */
+  --font-display: "Piazzolla", "Piazzolla Fallback", Georgia, serif;
+  --font-body: "Onest", "Onest Fallback", Arial, sans-serif;
+  --fs-h1: clamp(2.125rem, 1.4rem + 3.2vw, 4.25rem);
+  --fs-h2: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --fs-h3: clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem);
+  --fs-display-list: clamp(2.125rem, 1.5rem + 2.4vw, 3.5rem);
+  --fs-lead: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9375rem;
+
+  /* space scale 8/16/24/32/48/72/120/160 */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-5: 3rem;
+  --s-6: 4.5rem;
+  --s-7: 7.5rem;
+  --s-8: 10rem;
+  --space: clamp(1.25rem, 0.4rem + 3.4vw, 3rem);
+  --container: 1360px;
+  --gutter: 1.5rem;
+
+  /* shape */
+  --radius: 8px;
+  --radius-group: 20px;
+  --radius-pill: 999px;
+  --btn-h: 52px;
+  --tap: 44px;
+  --header-h: 72px;
+  --ring-offset: 12px;
+  --ring-w: 1.5px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 450ms;
+  --dur-lens: 700ms;
+  --dur-fast: 180ms;
+}
+
+@media (max-width: 767px) {
+  :root { --header-h: 64px; --dur-lens: 450ms; --ring-offset: 8px; }
+}

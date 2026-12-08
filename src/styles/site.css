@@ -1,0 +1,160 @@
+/* Annete Dental: shared typography, buttons, lens, FutureLink. All values come from tokens.css. */
+html { overflow-x: clip; scrollbar-color: var(--color-text-muted) var(--color-bg); }
+body { overflow-x: clip; }
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+body {
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  margin: 0;
+  color: var(--color-text);
+}
+h1 { font-size: var(--fs-h1); line-height: 1.05; letter-spacing: -0.02em; }
+h2 { font-size: var(--fs-h2); line-height: 1.1; letter-spacing: -0.015em; }
+h3 { font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -0.01em; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+.container { width: min(100% - 2 * var(--space), var(--container)); margin-inline: auto; }
+.lead { font-size: var(--fs-lead); line-height: 1.5; color: var(--color-text-muted); max-width: 34em; }
+.muted { color: var(--color-text-muted); }
+
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.on-field :focus-visible { outline-color: var(--color-signal-on-field); }
+.skip-link { border-radius: var(--radius); }
+
+/* Text links: moss underline on hover (motion: microinteractions) */
+.text-link {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  text-decoration-color: currentColor;
+  transition: text-decoration-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.text-link:hover { text-decoration-color: var(--color-signal); text-decoration-thickness: 2px; }
+.text-link:active { color: var(--color-accent-hover); }
+.on-field .text-link { color: var(--color-on-field); }
+.on-field .text-link:hover { text-decoration-color: var(--color-signal-on-field); }
+
+/* Buttons: capsule = continuation of the circle */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1);
+  min-height: var(--btn-h);
+  padding: 0 var(--s-3);
+  border-radius: var(--radius-pill);
+  border: var(--ring-w) solid var(--color-accent);
+  font: 600 1rem/1.2 var(--font-body);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.btn svg { width: 1.125rem; height: 1.125rem; flex: none; }
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+.btn--secondary { background: transparent; color: var(--color-accent); }
+.btn--secondary:hover { background: var(--color-surface); }
+.btn--light { background: var(--color-on-field); color: var(--color-field); border-color: var(--color-on-field); }
+.btn--light:hover { background: var(--color-surface); border-color: var(--color-surface); }
+.btn--ghost-light { background: transparent; color: var(--color-on-field); border-color: var(--color-line-on-field); }
+.btn--ghost-light:hover { border-color: var(--color-on-field); }
+
+/* Lens: real client photo in a circle + offset moss ring */
+.lens {
+  position: relative;
+  width: var(--lens-size, 240px);
+  aspect-ratio: 1;
+  flex: none;
+}
+.lens__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: var(--ring-w) solid var(--color-signal);
+  transform: translate(var(--ring-offset), calc(var(--ring-offset) * -0.6));
+  pointer-events: none;
+}
+.lens__img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--color-surface);
+}
+.on-field .lens__ring { border-color: var(--color-signal-on-field); }
+
+/* Lens focusing (motion 1 and 3). Only under .js, so the photo is visible without scripts. */
+@keyframes lens-focus {
+  from { clip-path: circle(46% at 50% 50%); opacity: 0; }
+  to { clip-path: circle(50% at 50% 50%); opacity: 1; }
+}
+@keyframes ring-settle {
+  from { transform: translate(0, 0); opacity: 0; }
+  to { transform: translate(var(--ring-offset), calc(var(--ring-offset) * -0.6)); opacity: 1; }
+}
+.js .lens--load .lens__img { animation: lens-focus var(--dur-lens) var(--ease-out) both; }
+.js .lens--load .lens__ring { animation: ring-settle var(--dur-lens) var(--ease-out) 120ms both; }
+.js .lens[data-reveal], .js .lens[data-reveal]:not(.is-visible) { opacity: 1; transform: none; transition: none; }
+.js .lens[data-reveal]:not(.is-visible) .lens__img { clip-path: circle(46% at 50% 50%); opacity: 0; }
+.js .lens[data-reveal]:not(.is-visible) .lens__ring { opacity: 0; transform: translate(0, 0); }
+.js .lens[data-reveal] .lens__img { transition: clip-path 600ms var(--ease-out), opacity 600ms var(--ease-out); }
+.js .lens[data-reveal] .lens__ring { transition: transform 600ms var(--ease-out) 100ms, opacity 600ms var(--ease-out) 100ms; }
+@media (max-width: 767px) {
+  .js .lens--load .lens__ring { animation-name: none; }
+  .js .lens[data-reveal] .lens__img { transition-duration: 400ms; }
+}
+
+/* Reveal: gentle rise (services groups) */
+.js [data-reveal]:not(.is-visible) { transform: translateY(16px); }
+
+/* Placeholder: neutral surface + caption, when no usable client image exists */
+.placeholder {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--fs-small);
+  text-align: center;
+  padding: var(--s-3);
+}
+
+/* FutureLink: a page that will exist in the full site; muted, dotted underline, tooltip on hover/focus */
+.future-link {
+  color: var(--color-text-muted);
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  cursor: help;
+  min-height: var(--tap);
+  border-radius: var(--radius);
+}
+.future-link__note[aria-hidden="true"] {
+  font-family: var(--font-body);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+.on-field .future-link { color: var(--color-on-field); opacity: 0.85; }
+.on-field .future-link__note[aria-hidden="true"] { background: var(--color-on-field); color: var(--color-field); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .lens--load .lens__img, .js .lens--load .lens__ring { animation: none; }
+  .js .lens[data-reveal]:not(.is-visible) .lens__img { clip-path: none; opacity: 1; }
+  .js .lens[data-reveal]:not(.is-visible) .lens__ring { opacity: 1; transform: translate(var(--ring-offset), calc(var(--ring-offset) * -0.6)); }
+  .btn:active { transform: none; }
+}
